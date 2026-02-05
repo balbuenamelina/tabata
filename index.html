@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TABATA RAUL DANA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>TABATA RAUL DANA</h1>
+        <button id="toggle-config" class="link-button" type="button" aria-expanded="false" aria-controls="config-panel">
+          Configurar
+        </button>
+      </header>
+
+      <section class="timer-card" id="timer-card" data-state="ready">
+        <p class="state-label" id="state-label">LISTO</p>
+        <p class="time-display" id="time-display">00:20</p>
+        <p class="progress" id="progress-label">Ronda 1 de 8 · Ciclo 1 de 1</p>
+      </section>
+
+      <section class="controls">
+        <button id="start-pause" class="btn btn-primary" type="button">Iniciar</button>
+        <button id="reset" class="btn btn-secondary" type="button">Reiniciar</button>
+      </section>
+
+      <section id="config-panel" class="config-panel" hidden>
+        <h2>Configuración</h2>
+        <div class="grid">
+          <label>
+            Ciclos
+            <input id="cycles" type="number" min="1" step="1" />
+          </label>
+          <label>
+            Rondas por ciclo
+            <input id="roundsPerCycle" type="number" min="1" step="1" />
+          </label>
+          <label>
+            Trabajo (seg)
+            <input id="work" type="number" min="1" step="1" />
+          </label>
+          <label>
+            Descanso (seg)
+            <input id="rest" type="number" min="0" step="1" />
+          </label>
+          <label>
+            Pausa entre ciclos (seg)
+            <input id="cycleRest" type="number" min="0" step="1" />
+          </label>
+        </div>
+
+        <h3>Colores</h3>
+        <div class="grid colors-grid">
+          <label>
+            Trabajo
+            <input id="colorWork" type="color" />
+          </label>
+          <label>
+            Descanso
+            <input id="colorRest" type="color" />
+          </label>
+          <label>
+            Pausa
+            <input id="colorCycleRest" type="color" />
+          </label>
+          <label>
+            Terminado
+            <input id="colorDone" type="color" />
+          </label>
+        </div>
+
+
+        <div class="config-actions">
+          <button id="download-config" class="btn btn-secondary" type="button">Descargar configuración</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
