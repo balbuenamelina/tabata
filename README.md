@@ -16,6 +16,7 @@ Mini app web en español para entrenamientos tipo Tabata, sin frameworks.
   - pausa entre ciclos.
 - Personalización de colores con 4 color pickers.
 - Persistencia de configuración y colores en `localStorage`.
+- Botón para **Descargar configuración** en archivo `.json`.
 
 ## Valores por defecto
 

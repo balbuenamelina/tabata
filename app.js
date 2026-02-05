@@ -31,6 +31,7 @@ const els = {
   reset: document.getElementById('reset'),
   toggleConfig: document.getElementById('toggle-config'),
   configPanel: document.getElementById('config-panel'),
+  downloadConfig: document.getElementById('download-config'),
   inputs: {
     cycles: document.getElementById('cycles'),
     roundsPerCycle: document.getElementById('roundsPerCycle'),
@@ -62,6 +63,8 @@ els.startPause.addEventListener('click', () => {
   }
   render();
 });
+
+els.downloadConfig.addEventListener('click', downloadConfigFile);
 
 els.reset.addEventListener('click', () => {
   stopTimer();
@@ -294,4 +297,22 @@ function sanitizeZeroOrMore(value, fallback) {
 
 function sanitizeColor(value, fallback) {
   return /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback;
+}
+
+
+function downloadConfigFile() {
+  const payload = {
+    app: 'TABATA RAUL DANA',
+    exportedAt: new Date().toISOString(),
+    config,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'tabata-raul-dana-config.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
 }
